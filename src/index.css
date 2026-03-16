@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN SYSTEM — Vanaja Mohan Portfolio
+   Dark Navy + Electric Blue
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 220 30% 5%;
+    --foreground: 210 40% 96%;
+
+    --card: 220 25% 9%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 220 25% 9%;
+    --popover-foreground: 210 40% 96%;
+
+    /* Electric blue accent */
+    --primary: 213 94% 58%;
+    --primary-foreground: 220 30% 5%;
+
+    --secondary: 220 20% 14%;
+    --secondary-foreground: 210 40% 90%;
+
+    --muted: 220 20% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 213 94% 58%;
+    --accent-foreground: 220 30% 5%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 15%;
+    --input: 220 20% 15%;
+    --ring: 213 94% 58%;
+
+    --radius: 0.75rem;
+
+    /* Extended palette */
+    --blue-glow: 213 94% 58%;
+    --blue-dim: 213 60% 35%;
+    --surface-1: 220 25% 9%;
+    --surface-2: 220 22% 12%;
+    --surface-3: 220 18% 16%;
+
+    /* Gradients (used in utilities) */
+    --gradient-hero: linear-gradient(135deg, hsl(220 30% 5%) 0%, hsl(220 35% 8%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220 25% 10%) 0%, hsl(220 22% 8%) 100%);
+    --gradient-blue: linear-gradient(135deg, hsl(213 94% 58%) 0%, hsl(230 80% 65%) 100%);
+    --gradient-text: linear-gradient(135deg, hsl(213 94% 70%) 0%, hsl(195 90% 75%) 100%);
+
+    /* Glows */
+    --glow-blue: 0 0 40px hsl(213 94% 58% / 0.25);
+    --glow-blue-sm: 0 0 15px hsl(213 94% 58% / 0.35);
+    --shadow-card: 0 4px 30px hsl(220 30% 2% / 0.6);
+
+    --sidebar-background: 220 25% 9%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 213 94% 58%;
+    --sidebar-primary-foreground: 220 30% 5%;
+    --sidebar-accent: 220 20% 14%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 220 20% 15%;
+    --sidebar-ring: 213 94% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+@layer utilities {
+  .heading-xl {
+    @apply text-5xl md:text-7xl font-black tracking-tight leading-none;
+  }
+
+  .heading-lg {
+    @apply text-3xl md:text-4xl font-bold tracking-tight;
+  }
+
+  .heading-md {
+    @apply text-xl md:text-2xl font-semibold;
+  }
+
+  .text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(135deg, hsl(213 94% 65%) 0%, hsl(195 90% 75%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ============================================================
+   GLASS & CARD SURFACES
+   ============================================================ */
+@layer components {
+  .glass-card {
+    background: linear-gradient(145deg, hsl(220 25% 10% / 0.9) 0%, hsl(220 22% 8% / 0.9) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(220 20% 20% / 0.5);
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    border-color: hsl(213 94% 58% / 0.4);
+    box-shadow: var(--glow-blue), var(--shadow-card);
+    transform: translateY(-4px);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, hsl(213 94% 58%) 0%, hsl(230 80% 65%) 100%);
+    color: hsl(220 30% 5%);
+    font-weight: 700;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, hsl(213 94% 70%) 0%, hsl(230 80% 75%) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .btn-primary:hover::after {
+    opacity: 1;
+  }
+
+  .btn-primary:hover {
+    box-shadow: var(--glow-blue-sm);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline-blue {
+    background: transparent;
+    color: hsl(var(--primary));
+    border: 1.5px solid hsl(var(--primary) / 0.6);
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline-blue:hover {
+    background: hsl(var(--primary) / 0.1);
+    border-color: hsl(var(--primary));
+    box-shadow: var(--glow-blue-sm);
+    transform: translateY(-2px);
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 text-sm font-semibold tracking-widest uppercase;
+    color: hsl(var(--primary));
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: hsl(var(--primary));
+    border-radius: 2px;
+  }
+
+  .timeline-dot {
+    width: 12px;
+    height: 12px;
+    background: hsl(var(--primary));
+    border-radius: 50%;
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.6);
+    flex-shrink: 0;
+  }
+}
+
+/* ============================================================
+   KEYFRAMES & ANIMATIONS
+   ============================================================ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px hsl(213 94% 58% / 0.3); }
+  50%       { box-shadow: 0 0 25px hsl(213 94% 58% / 0.7); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes skill-fill {
+  from { width: 0%; }
+  to   { width: var(--skill-width); }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1);   }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@layer utilities {
+  .animate-fade-up       { animation: fade-up 0.7s ease both; }
+  .animate-fade-in       { animation: fade-in 0.6s ease both; }
+  .animate-slide-left    { animation: slide-in-left 0.7s ease both; }
+  .animate-slide-right   { animation: slide-in-right 0.7s ease both; }
+  .animate-float         { animation: float 4s ease-in-out infinite; }
+  .animate-pulse-glow    { animation: pulse-glow 2.5s ease-in-out infinite; }
+  .animate-gradient      { animation: gradient-shift 4s ease infinite; background-size: 200% 200%; }
+  .cursor-blink          { animation: blink-cursor 1s step-end infinite; }
+
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+  .delay-500 { animation-delay: 0.5s; }
+  .delay-600 { animation-delay: 0.6s; }
+  .delay-700 { animation-delay: 0.7s; }
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: hsl(220 30% 5%); }
+::-webkit-scrollbar-thumb { background: hsl(220 20% 20%); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(213 94% 58% / 0.6); }
+
+/* ============================================================
+   SECTION DIVIDERS
+   ============================================================ */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(220 20% 20%), transparent);
+}
