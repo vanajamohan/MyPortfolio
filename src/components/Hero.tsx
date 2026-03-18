@@ -130,8 +130,8 @@ export default function Hero() {
             </span>
             <div className="h-px flex-1 max-w-[60px] bg-border" />
             {[
-              { icon: Github, href: "https://github.com", label: "GitHub" },
-              { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
+              { icon: Github, href: "https://github.com/vanajamohan", label: "GitHub" },
+              { icon: Linkedin, href: "https://www.linkedin.com/in/vanaja-mohan-818688124", label: "LinkedIn" },
               { icon: Mail, href: "mailto:Vanajamohan771997@gmail.com", label: "Email" },
               { icon: Phone, href: "tel:+919514196603", label: "Phone" },
             ].map(({ icon: Icon, href, label }) => (

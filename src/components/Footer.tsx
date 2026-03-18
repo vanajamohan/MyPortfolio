@@ -74,8 +74,8 @@ export default function Footer() {
 
             <div className="flex gap-3">
               {[
-                { icon: Github, href: "https://github.com", label: "GitHub" },
-                { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
+                { icon: Github, href: "https://github.com/vanajamohan", label: "GitHub" },
+                { icon: Linkedin, href: "https://www.linkedin.com/in/vanaja-mohan-818688124", label: "LinkedIn" },
                 { icon: Mail, href: "mailto:Vanajamohan771997@gmail.com", label: "Email" },
               ].map(({ icon: Icon, href, label }) => (
                 <a
